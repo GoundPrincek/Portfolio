@@ -17,5 +17,22 @@
     <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
   </a>
 </p>
+## What I'm Working On
 
----
+- Building scalable full-stack web applications.
+- Improving backend development and database design skills.
+- Exploring system architecture and API development.
+- Learning Docker, CI/CD, and cloud deployment.
+- Developing practical projects to solve real-world problems.
+
+## Development Highlights
+
+- Modular frontend and backend architecture.
+- Secure authentication and API validation.
+- Database management using Prisma ORM.
+- Dynamic content management through an admin dashboard.
+- Automated testing and continuous integration.
+
+## Project Goals
+
+The goal of this project is to build a professional digital presence while applying real-world software engineering practices, exploring modern technologies, and continuously improving development skills.
