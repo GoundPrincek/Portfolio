@@ -18,7 +18,7 @@ function Skills() {
     <section className="section-block section-skills" id="skills" aria-labelledby="skills-title">
       <div className="page-shell skills-layout">
         <Reveal>
-          <SectionHeading number="04" eyebrow="Tools I use to build" title="Engineering skills" description="A practical snapshot of the technologies I’m using across my projects." id="skills-title" />
+          <SectionHeading number="02" eyebrow="Technical skills" title="Skills" description="Technologies I have used in real projects, plus what I am learning next." id="skills-title" />
         </Reveal>
         <ResourceState status={status} error={error} retry={retry} label="skills" />
         {status !== 'empty' && <div className="skill-rows">

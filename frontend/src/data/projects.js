@@ -1,6 +1,7 @@
 export const projects = [
   {
     id: 'trackit',
+    highlights: ['Built 7 REST API modules (auth, salary, expenses, todos, uploads, notifications, goals) on Express and MongoDB with JWT authentication', 'Implemented 50/30/20 budgeting and expense import from CSV and PDF files', 'Deployed the React frontend live on Vercel'],
     index: '01',
     name: 'TrackIt',
     title: 'Smart Personal Finance & Productivity Tracker',
@@ -20,6 +21,7 @@ export const projects = [
   },
   {
     id: 'drishya-manch',
+    highlights: ['Structured a modular Express REST API with middleware, routes and utilities', 'Designing data models that link users, videos, comments, likes, playlists and subscriptions', 'Auth stack uses JWT with bcrypt password hashing'],
     index: '02',
     name: 'DrishyaManch',
     localName: 'दृश्य मंच',
@@ -39,6 +41,7 @@ export const projects = [
   },
   {
     id: 'sos-setu',
+    highlights: ['Implemented the TypeScript and Express backend foundation with MongoDB', 'Designed an offline-first flow: local storage, device relay, deduplication and sync', 'Organised the repo into backend, mobile, dashboard, shared and infrastructure areas'],
     index: '03',
     name: 'SOS Setu',
     kind: 'Offline-first emergency communication',
@@ -56,6 +59,7 @@ export const projects = [
   },
   {
     id: 'vayudrishti',
+    highlights: ['Built for Smart India Hackathon 2026 (problem statement SIH 26070)', 'Combines multi-source satellite and weather data for cyclone monitoring and prediction'],
     index: '04',
     name: 'VayuDrishti',
     kind: 'Tropical cyclone monitoring + prediction',

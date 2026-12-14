@@ -8,6 +8,15 @@ import Reveal from '../shared/Reveal.jsx'
 import SectionHeading from '../shared/SectionHeading.jsx'
 import ResourceState from '../shared/ResourceState.jsx'
 
+const localHighlights = Object.fromEntries(projects.map((project) => [project.id, project.highlights]))
+const highlightsFor = (project) => project.highlights ?? localHighlights[project.slug ?? project.id] ?? []
+
+function Highlights({ project }) {
+  const items = highlightsFor(project)
+  if (!items.length) return null
+  return <ul className="project-highlights" aria-label={`${project.name} highlights`}>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+}
+
 function ProjectLinks({ project, featured = false }) {
   return (
     <div className={`project-links${featured ? ' project-links-featured' : ''}`}>
@@ -52,6 +61,7 @@ function FeaturedProject({ project, reduceMotion }) {
           <h3><Link to={`/projects/${project.id}`}>{project.name} <ArrowUpRight size={17} aria-hidden="true" /></Link></h3>
           <p className="featured-subtitle">{project.title}</p>
           <p className="featured-summary">{project.summary}</p>
+          <Highlights project={project} />
 
           <div className="featured-stories">
             <div><span>Problem</span><p>{project.problem}</p></div>
@@ -92,6 +102,7 @@ function SupportingProject({ project, reduceMotion, total }) {
           <h3><Link className="project-title-link" to={`/projects/${project.id}`}>{project.name}{project.localName && <span>{project.localName}</span>}</Link></h3>
           {project.tagline && <p className="project-tagline">{project.tagline}</p>}
           <p className="project-summary">{project.summary}</p>
+          <Highlights project={project} />
           <div className="project-feature-list" aria-label="Selected features or approaches">
             {project.features.map((feature) => <span key={feature}>{feature}</span>)}
           </div>
@@ -117,7 +128,7 @@ function Projects() {
     <section className="section-block section-projects" id="projects" aria-labelledby="projects-title">
       <div className="page-shell">
         <Reveal>
-          <SectionHeading number="03" eyebrow="Ideas, decisions, and working software" title="Featured project" description="A closer look at the problem, product decisions, and engineering behind a project in progress." id="projects-title" />
+          <SectionHeading number="01" eyebrow="Ideas, decisions, and working software" title="Selected projects" description="Real problems, the architecture I chose, and what I shipped. Each card links to the code and a case study." id="projects-title" />
         </Reveal>
         <ResourceState status={status} error={error} retry={retry} label="projects" />
         {status !== 'empty' && <>

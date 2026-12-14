@@ -5,8 +5,10 @@ import Footer from './components/sections/Footer.jsx'
 import Home from './pages/Home.jsx'
 import ProjectDetail from './pages/ProjectDetail.jsx'
 import NotFound from './pages/NotFound.jsx'
+import Resume from './pages/Resume.jsx'
 import './App.css'
 import './theme.css'
+import './upgrade.css'
 
 const loadAdminModule = () => import('./pages/Admin.jsx')
 const AdminDashboard = lazy(() => loadAdminModule().then((module) => ({ default: module.AdminDashboard })))
@@ -44,6 +46,7 @@ function AppRoutes() {
       </>}
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/resume" element={<Resume />} />
         <Route path="/projects/:projectId" element={<ProjectDetail key={location.pathname} />} />
         <Route path="/admin/login" element={<Suspense fallback={<main className="admin-page page-shell"><p role="status">Loading owner sign-in…</p></main>}><AdminLogin /></Suspense>} />
         <Route path="/admin" element={<Suspense fallback={<main className="admin-page page-shell"><p role="status">Loading CMS…</p></main>}><AdminDashboard /></Suspense>} />

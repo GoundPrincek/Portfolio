@@ -126,3 +126,6 @@ backend/src/                Express routes, controllers, services, middleware
 backend/tests/              API behavior tests
 .github/workflows/ci.yml    Build and verification workflow
 ```
+
+## Contact form without a backend
+Set `VITE_FORM_ENDPOINT` (for example a Formspree URL) in the Vercel project settings and the contact form will post there instead of the API. Fill in `frontend/src/data/contact.js` (email, phone, resume) before deploying. The `/resume` page is generated from the data files and can be printed to PDF.

@@ -1,5 +1,10 @@
 function ResourceState({ status, error, retry, label, hasFallback = true }) {
-  if (status === 'success') return null
+  // Visitors should never see backend plumbing: when local content is available, stay silent.
+  if (status === 'success' || status === 'loading') return null
+  if (status === 'error' && hasFallback) {
+    if (import.meta.env.DEV) console.warn(`Live ${label} unavailable, using bundled content.`, error)
+    return null
+  }
 
   const message = status === 'loading'
     ? `Loading live ${label}… existing content remains visible.`

@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Code2, Menu, Moon, Sun, X } from 'lucide-react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { contactDetails } from '../../data/contact.js'
 import { links } from '../../data/links.js'
 
 const navigation = [
-  { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Journey', href: '#journey' },
+  { label: 'Experience', href: '#journey' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -38,7 +38,7 @@ function Navbar() {
         if (entry.isIntersecting) setActiveSection(`#${entry.target.id}`)
       })
     }, { rootMargin: '-27% 0px -66% 0px', threshold: 0 })
-    const sections = ['home', 'focus', 'about', 'projects', 'skills', 'journey', 'building', 'github', 'contact']
+    const sections = ['home', 'projects', 'skills', 'journey', 'about', 'contact']
       .map((id) => document.getElementById(id)).filter(Boolean)
     sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
@@ -84,7 +84,7 @@ function Navbar() {
             <ThemeIcon size={17} aria-hidden="true" />
           </button>
           <a className="nav-github" href={links.github} target="_blank" rel="noreferrer"><Code2 size={16} aria-hidden="true" /><span>GitHub</span><ArrowUpRight size={14} aria-hidden="true" /></a>
-          {resumeLink && <a className="nav-resume" href={resumeLink} download>Resume <ArrowUpRight size={13} aria-hidden="true" /></a>}
+          {resumeLink ? <a className="nav-resume" href={resumeLink} download>Resume <ArrowUpRight size={13} aria-hidden="true" /></a> : <Link className="nav-resume" to="/resume">Resume <ArrowUpRight size={13} aria-hidden="true" /></Link>}
         </div>
         <AnimatePresence>
           {menuOpen && (
@@ -95,7 +95,7 @@ function Navbar() {
               ))}
               <a className="mobile-nav-link mobile-github-link" href={links.github} target="_blank" rel="noreferrer">GitHub profile <ArrowUpRight size={15} aria-hidden="true" /></a>
               <button className="mobile-nav-link mobile-theme-toggle" type="button" onClick={changeTheme} aria-label={`Switch to ${nextTheme} mode`} aria-pressed={theme === 'light'}><span>{`Switch to ${nextTheme} mode`}</span><ThemeIcon size={16} aria-hidden="true" /></button>
-              {resumeLink && <a className="mobile-nav-link" href={resumeLink} download>Download resume <ArrowUpRight size={15} aria-hidden="true" /></a>}
+              {resumeLink ? <a className="mobile-nav-link" href={resumeLink} download>Download resume <ArrowUpRight size={15} aria-hidden="true" /></a> : <Link className="mobile-nav-link" to="/resume" onClick={closeMenu}>Resume <ArrowUpRight size={15} aria-hidden="true" /></Link>}
             </motion.div>
           )}
         </AnimatePresence>

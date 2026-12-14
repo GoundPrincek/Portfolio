@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { ArrowUpRight, Code2, FileText, Mail, Send } from 'lucide-react'
+import { ArrowUpRight, Code2, FileText, Mail, Phone, Send } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { contactDetails } from '../../data/contact.js'
 import { links } from '../../data/links.js'
 import { sendContactMessage } from '../../services/contactService.js'
@@ -27,7 +28,7 @@ function Contact() {
       formElement.reset()
       setSendState('sent')
     } catch (error) {
-      setSendError(error.message || 'Your note could not be sent. Please try again.')
+      setSendError(contactDetails.email ? `Your note could not be sent. Please email me directly at ${contactDetails.email}.` : (error.message || 'Your note could not be sent. Please try again.'))
       setSendState('error')
     }
   }
@@ -36,17 +37,18 @@ function Contact() {
     <section className="section-block section-contact" id="contact" aria-labelledby="contact-title">
       <div className="page-shell contact-layout">
         <Reveal>
-          <SectionHeading number="08" eyebrow="Good things start with a conversation" title="Let’s connect" description="For internship opportunities, project ideas, or a conversation about building useful software." id="contact-title" />
+          <SectionHeading number="05" eyebrow="Open to opportunities" title="Let’s work together" description="I’m open to internships and entry-level full-stack or backend roles. I usually reply within a day or two." id="contact-title" />
           <div className="contact-links">
-            {contactDetails.resume && <a href={contactDetails.resume} download><FileText size={16} aria-hidden="true" /> Resume <ArrowUpRight size={14} aria-hidden="true" /></a>}
+            {contactDetails.resume ? <a href={contactDetails.resume} download><FileText size={16} aria-hidden="true" /> Resume <ArrowUpRight size={14} aria-hidden="true" /></a> : <Link to="/resume"><FileText size={16} aria-hidden="true" /> Resume <ArrowUpRight size={14} aria-hidden="true" /></Link>}
             <a href={links.github} target="_blank" rel="noreferrer"><Code2 size={16} aria-hidden="true" /> GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
             <a href={links.linkedin} target="_blank" rel="noreferrer"><span className="linkedin-mark" aria-hidden="true">in</span> LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
-            {contactDetails.email && <a href={`mailto:${contactDetails.email}`}><Mail size={16} aria-hidden="true" /> Email <ArrowUpRight size={14} aria-hidden="true" /></a>}
+            {contactDetails.email && <a href={`mailto:${contactDetails.email}`}><Mail size={16} aria-hidden="true" /> {contactDetails.email}</a>}
+            {contactDetails.phone && <a href={`tel:${contactDetails.phone.replace(/\s/g, '')}`}><Phone size={16} aria-hidden="true" /> {contactDetails.phone}</a>}
           </div>
         </Reveal>
         <Reveal delay={0.08}>
           <form className="contact-form" onSubmit={handleSubmit}>
-              <p className="form-heading">Send a note <span>Your message is saved privately for me to review.</span></p>
+              <p className="form-heading">Send a note <span>I read every message personally.</span></p>
               <label className="contact-honeypot" htmlFor="contact-website" aria-hidden="true">Website</label>
               <input className="contact-honeypot" id="contact-website" name="website" tabIndex="-1" autoComplete="off" />
               <label htmlFor="contact-name">Name</label>

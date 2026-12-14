@@ -16,7 +16,7 @@ function About() {
     <section className="section-block section-about" id="about" aria-labelledby="about-title">
       <div className="page-shell about-layout">
         <Reveal>
-          <SectionHeading number="02" eyebrow={aboutContent.label} title={aboutContent.title} id="about-title" />
+          <SectionHeading number="04" eyebrow={aboutContent.label} title={aboutContent.title} id="about-title" />
         </Reveal>
         <Reveal className="about-story" delay={0.08}>
           {aboutContent.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
