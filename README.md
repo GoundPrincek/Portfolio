@@ -1,131 +1,508 @@
-# Prince Gound — Full-stack Portfolio
+# Prince Gound — Full-Stack Developer Portfolio
 
-Personal portfolio for **Prince Gound, Full-Stack Developer & IT Engineering Student**. It presents project case studies, skills, education and milestones, selected public GitHub repositories, and a contact form.
+\<p align="center">
+&#x20; \<strong>Full-Stack Developer | IT Engineering Student\</strong>
+&#x20; \<br />
+&#x20; Building practical software solutions through modern web technologies.
+&#x20; \<br />\<br />
+&#x20; \<a href="[https://portfolio-dun-rho-2buhpe6319.vercel.app/](https://portfolio-dun-rho-2buhpe6319.vercel.app/)">Live Portfolio\</a> •
+&#x20; \<a href="[https://github.com/GoundPrincek](https://github.com/GoundPrincek)">GitHub\</a> •
+&#x20; \<a href="[https://github.com/GoundPrincek/Portfolio](https://github.com/GoundPrincek/Portfolio)">Source Code\</a>
+\</p>
 
-**Existing portfolio URL:** https://portfolio-dun-rho-2buhpe6319.vercel.app/  
-**GitHub:** https://github.com/GoundPrincek/Portfolio
+---
 
-## Architecture
+## Overview
+
+A full-stack personal portfolio designed to showcase my development journey, technical skills, projects, education, and professional milestones.
+
+The application combines a responsive React frontend with a RESTful backend, PostgreSQL database, and a protected content management system (CMS).
+
+It is designed to be more than a static portfolio. The platform supports dynamic content management, GitHub repository integration, contact message collection, and scalable backend architecture.
+
+## Live Application
+
+**Website:** [https://portfolio-dun-rho-2buhpe6319.vercel.app/](https://portfolio-dun-rho-2buhpe6319.vercel.app/)
+
+**GitHub Repository:** [https://github.com/GoundPrincek/Portfolio](https://github.com/GoundPrincek/Portfolio)
+
+> The existing public deployment may continue to use its current frontend configuration until the new backend and PostgreSQL database are deployed and connected.
+
+## Key Features
+
+### Public Portfolio
+
+- Modern, responsive portfolio interface.
+- Dedicated sections for introduction, skills, projects, education, and experience.
+- Detailed project case studies.
+- Professional achievements and development milestones.
+- Selected public GitHub repository integration.
+- Dedicated resume page with print-to-PDF support.
+- Contact form for professional inquiries.
+- API-driven content with local data fallback.
+
+### Admin Dashboard (CMS)
+
+A protected administration panel for managing portfolio content without manually modifying frontend code.
+
+- Secure admin authentication.
+- Project creation, editing, and deletion.
+- Skills and technology management.
+- Experience and education management.
+- Achievement and milestone management.
+- Contact message management and status updates.
+- Dashboard overview with content and message statistics.
+
+### GitHub Integration
+
+- Fetches public GitHub profile information.
+- Retrieves selected public repositories.
+- Displays repository information dynamically.
+- Five-minute response caching to reduce unnecessary API requests.
+- Optional GitHub personal access token for improved API rate limits.
+
+### Backend and Security
+
+- RESTful API architecture.
+- Request validation using Zod.
+- Secure HTTP headers using Helmet.
+- Credentialed CORS configuration.
+- API rate limiting.
+- Hashed administrator passwords.
+- Short-lived signed authentication cookies.
+- HttpOnly cookies to protect authentication tokens.
+- No public registration endpoint.
+
+### Developer Experience
+
+- Prisma ORM and database migrations.
+- API documentation through Swagger UI.
+- Automated backend tests.
+- ESLint code quality checks.
+- GitHub Actions CI workflow.
+- Environment-based configuration.
+- Production build support.
+
+---
+
+## Technology Stack
+
+| Layer             | Technologies                             |
+| ----------------- | ---------------------------------------- |
+| Frontend          | React, Vite, JavaScript                  |
+| Routing           | React Router                             |
+| Styling           | Tailwind CSS                             |
+| Animations        | Framer Motion                            |
+| Backend           | Node.js, Express.js                      |
+| Validation        | Zod                                      |
+| Database          | PostgreSQL                               |
+| ORM               | Prisma                                   |
+| Authentication    | Signed cookies, password hashing         |
+| Security          | Helmet, CORS, Rate Limiting              |
+| API Documentation | OpenAPI, Swagger UI                      |
+| Version Control   | Git, GitHub                              |
+| Deployment        | Vercel (frontend-ready), Node.js hosting |
+| CI/CD             | GitHub Actions                           |
+
+## System Architecture
+
+The application follows a client-server architecture with a clear separation between presentation, business logic, and data persistence.
 
 ```text
-React + Vite frontend ── REST / JSON ── Express API ── Prisma ── PostgreSQL
-         │                                  │
-         └── selected GitHub repositories ──┘
+                  USER
+                    |
+                    v
+          REACT + VITE FRONTEND
+                    |
+             REST API / JSON
+                    |
+                    v
+             EXPRESS SERVER
+                    |
+        +-----------+-----------+
+        |           |           |
+        v           v           v
+    ROUTES     MIDDLEWARE    SERVICES
+        |           |           |
+        |      Authentication   |
+        |      Validation       |
+        |      Rate Limiting    |
+        |           |           |
+        +-----------+-----------+
+                    |
+                    v
+                PRISMA ORM
+                    |
+                    v
+              POSTGRESQL
 ```
 
-The public pages keep the existing visual design and use API content with the checked-in portfolio data as an offline fallback. The protected `/admin` CMS manages projects, skills, experience, education, achievements, and contact message status. Project screenshots are optional content fields; no stock or sample images are inserted.
-
-## Stack and features
-
-- React, Vite, React Router, Tailwind CSS, and Framer Motion
-- Node.js, Express, Zod validation, Helmet, credentialed CORS, and rate limits
-- PostgreSQL with Prisma models and deployable migrations
-- Hashed admin passwords and a short-lived, HttpOnly signed cookie; there is no public registration
-- Contact messages validated, rate limited, and stored for owner review; no email delivery is configured
-- Selected public GitHub repositories fetched from GitHub and cached for five minutes
-- OpenAPI / Swagger UI at `/api/docs`; database health at `/api/health`
-- API behavior tests and GitHub Actions CI
-
-## Local setup
-
-Requirements: Node.js 20.19+ (or 22.12+) and a PostgreSQL database.
-
-1. Create `backend/.env` from `backend/.env.example` and set `DATABASE_URL`, a random `JWT_SECRET` of at least 32 characters, and `CLIENT_URL=http://localhost:5173`.
-2. Install dependencies and create the Prisma client:
-
-   ```bash
-   npm ci --prefix backend
-   npm ci --prefix frontend
-   npm --prefix backend run db:generate
-   ```
-
-3. Apply the schema and load the existing portfolio content:
-
-   ```bash
-   npm --prefix backend run db:migrate:dev -- --name init
-   npm --prefix backend run db:seed
-   ```
-
-4. For owner access, temporarily set `ADMIN_NAME`, `ADMIN_EMAIL`, and a strong `ADMIN_PASSWORD` in `backend/.env`, then run `npm --prefix backend run admin:create`. Remove the one-time password from the file afterwards.
-5. Start the API and frontend in separate terminals:
-
-   ```bash
-   npm run dev:backend
-   npm run dev:frontend
-   ```
-
-The Vite development server proxies `/api` to `http://localhost:3000`. Open `http://localhost:5173`; the CMS is at `/admin/login`.
-
-## Environment variables
-
-| Variable | Used by | Purpose |
-| --- | --- | --- |
-| `DATABASE_URL` | Backend | PostgreSQL connection string; never expose to Vite |
-| `PORT` | Backend | API listening port (default `3000`) |
-| `CLIENT_URL` | Backend | One or more comma-separated frontend origins allowed by credentialed CORS |
-| `JWT_SECRET` | Backend | Random signing key, at least 32 characters |
-| `GITHUB_USERNAME` | Backend | Public account used for GitHub profile/repository reads |
-| `GITHUB_TOKEN` | Backend | Optional GitHub API token to raise the API rate limit |
-| `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | One-time admin command | Used only by `npm run admin:create`; never add to frontend configuration |
-| `VITE_API_URL` | Frontend build | Full API base URL for separate production hosting, e.g. `https://api.example.com/api`; defaults to `/api` locally |
-
-The root, frontend, and backend environment files are ignored by Git. Commit only the example files.
-
-## API
-
-Public endpoints:
+External integration:
 
 ```text
-GET  /api/health
-GET  /api/projects
-GET  /api/projects/:slug
-GET  /api/skills
-GET  /api/experience
-GET  /api/education
-GET  /api/achievements
-POST /api/contact
-GET  /api/github/profile
-GET  /api/github/repos
+React Frontend
+      |
+      v
+Express API
+      |
+      v
+GitHub REST API
+      |
+      v
+Public Profile & Repositories
 ```
 
-Admin sign-in uses `POST /api/auth/login`, `POST /api/auth/logout`, and `GET /api/auth/me`. Admin content writes use `POST`, `PUT`, and `DELETE /api/{projects|skills|experience|education|achievements}` and require the HttpOnly admin cookie. Message review is at `GET /api/admin/messages` and `PATCH /api/admin/messages/:id`; overview counts are at `GET /api/admin/overview`. Full request and response descriptions are available at `/api/docs`.
+## Project Structure
 
-## Database, tests, and checks
+```text
+Portfolio/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── layouts/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── data/
+│   │   └── assets/
+│   └── package.json
+│
+├── backend/
+│   ├── prisma/
+│   │   ├── schema.prisma
+│   │   ├── migrations/
+│   │   └── seed/
+│   ├── src/
+│   │   ├── routes/
+│   │   ├── controllers/
+│   │   ├── services/
+│   │   ├── middleware/
+│   │   └── config/
+│   ├── tests/
+│   └── package.json
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+└── README.md
+```
+
+## API Documentation
+
+The backend exposes RESTful endpoints for portfolio content, authentication, GitHub integration, and contact management.
+
+### Public Endpoints
+
+| Method | Endpoint              | Description                    |
+| ------ | --------------------- | ------------------------------ |
+| GET    | `/api/health`         | API and database health        |
+| GET    | `/api/projects`       | Retrieve all projects          |
+| GET    | `/api/projects/:slug` | Retrieve project details       |
+| GET    | `/api/skills`         | Retrieve technical skills      |
+| GET    | `/api/experience`     | Retrieve experience            |
+| GET    | `/api/education`      | Retrieve education             |
+| GET    | `/api/achievements`   | Retrieve achievements          |
+| POST   | `/api/contact`        | Submit contact message         |
+| GET    | `/api/github/profile` | Retrieve GitHub profile        |
+| GET    | `/api/github/repos`   | Retrieve selected repositories |
+
+### Authentication Endpoints
+
+| Method | Endpoint           | Description                 |
+| ------ | ------------------ | --------------------------- |
+| POST   | `/api/auth/login`  | Administrator login         |
+| POST   | `/api/auth/logout` | Administrator logout        |
+| GET    | `/api/auth/me`     | Check authentication status |
+
+### Admin Endpoints
+
+| Method | Endpoint                  | Description                   |
+| ------ | ------------------------- | ----------------------------- |
+| POST   | `/api/{resource}`         | Create content                |
+| PUT    | `/api/{resource}/:id`     | Update content                |
+| DELETE | `/api/{resource}/:id`     | Delete content                |
+| GET    | `/api/admin/messages`     | Retrieve contact messages     |
+| PATCH  | `/api/admin/messages/:id` | Update message status         |
+| GET    | `/api/admin/overview`     | Retrieve dashboard statistics |
+
+Supported content resources: `projects`, `skills`, `experience`, `education`, and `achievements`.
+
+**Interactive API Documentation:** `/api/docs`
+
+All content-management endpoints require administrator authentication.
+
+## Database
+
+PostgreSQL is used for persistent application data, with Prisma providing database access and schema management.
+
+The database supports:
+
+- Portfolio projects and case studies.
+- Technical skills and categories.
+- Education records.
+- Professional experience.
+- Achievements and milestones.
+- Contact messages.
+- Administrator accounts.
+
+Prisma migrations provide a version-controlled approach to database schema changes.
+
+## Getting Started
+
+Follow these instructions to run the project locally.
+
+### Prerequisites
+
+Make sure the following tools are installed:
+
+- Node.js 20.19+ or 22.12+
+- npm
+- PostgreSQL
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/GoundPrincek/Portfolio.git
+
+cd Portfolio
+```
+
+### 2. Configure Backend Environment
+
+Create `backend/.env` using `backend/.env.example`.
+
+```env
+DATABASE_URL="postgresql://username:password@localhost:5432/portfolio"
+
+PORT=3000
+
+CLIENT_URL="http://localhost:5173"
+
+JWT_SECRET="your_random_secret_at_least_32_characters"
+
+GITHUB_USERNAME="GoundPrincek"
+
+GITHUB_TOKEN=""
+```
+
+Use your own PostgreSQL credentials and a securely generated JWT secret.
+
+### 3. Install Dependencies
+
+```bash
+npm ci --prefix backend
+
+npm ci --prefix frontend
+```
+
+### 4. Generate Prisma Client
 
 ```bash
 npm --prefix backend run db:generate
-npm --prefix backend run db:migrate:dev -- --name <migration-name>
+```
+
+### 5. Apply Database Migrations
+
+```bash
+npm --prefix backend run db:migrate:dev -- --name init
+```
+
+### 6. Seed Portfolio Data
+
+```bash
 npm --prefix backend run db:seed
+```
+
+### 7. Create Administrator Account
+
+Temporarily configure the following variables in `backend/.env`:
+
+```env
+ADMIN_NAME="Prince Gound"
+ADMIN_EMAIL="your-email@example.com"
+ADMIN_PASSWORD="your-strong-password"
+```
+
+Run:
+
+```bash
+npm --prefix backend run admin:create
+```
+
+Remove the temporary administrator password from the environment file after account creation.
+
+### 8. Start Development Servers
+
+Start the backend:
+
+```bash
+npm run dev:backend
+```
+
+Start the frontend in another terminal:
+
+```bash
+npm run dev:frontend
+```
+
+### 9. Access the Application
+
+| Service           | URL                                                                    |
+| ----------------- | ---------------------------------------------------------------------- |
+| Portfolio         | [http://localhost:5173](http://localhost:5173)                         |
+| Admin Login       | [http://localhost:5173/admin/login](http://localhost:5173/admin/login) |
+| Backend API       | [http://localhost:3000](http://localhost:3000)                         |
+| API Documentation | [http://localhost:3000/api/docs](http://localhost:3000/api/docs)       |
+| Health Check      | [http://localhost:3000/api/health](http://localhost:3000/api/health)   |
+
+---
+
+## Environment Variables
+
+| Variable          | Description                     |
+| ----------------- | ------------------------------- |
+| `DATABASE_URL`    | PostgreSQL database connection  |
+| `PORT`            | Backend server port             |
+| `CLIENT_URL`      | Allowed frontend origin(s)      |
+| `JWT_SECRET`      | Authentication signing secret   |
+| `GITHUB_USERNAME` | GitHub account username         |
+| `GITHUB_TOKEN`    | Optional GitHub API token       |
+| `ADMIN_NAME`      | One-time administrator creation |
+| `ADMIN_EMAIL`     | One-time administrator creation |
+| `ADMIN_PASSWORD`  | One-time administrator creation |
+| `VITE_API_URL`    | Frontend API base URL           |
+
+**Security:** Never commit `.env` files, database credentials, administrator passwords, or private API tokens. Only commit `.env.example` files containing placeholder values.
+
+## Testing and Code Quality
+
+Run backend tests:
+
+```bash
 npm --prefix backend test
+```
+
+Backend lint:
+
+```bash
 npm --prefix backend run lint
+```
+
+Frontend lint:
+
+```bash
 npm --prefix frontend run lint
+```
+
+Frontend production build:
+
+```bash
 npm --prefix frontend run build
 ```
 
-Local `db:migrate:dev` creates a versioned migration from the Prisma schema. Production uses `npm --prefix backend run db:migrate` to apply committed migrations. The seed command inserts the existing portfolio projects, skills, education, experience and milestones; it does not create an admin user.
+Generate Prisma client:
 
-CI runs backend dependency installation, Prisma client generation, syntax checks, API tests, frontend installation, lint, and production build on pushes and pull requests.
+```bash
+npm --prefix backend run db:generate
+```
+
+Apply production migrations:
+
+```bash
+npm --prefix backend run db:migrate
+```
+
+GitHub Actions automatically runs the configured installation, validation, testing, linting, and build checks on pushes and pull requests.
 
 ## Deployment
 
-The application code is prepared for split hosting, but this repository does not include a configured production API, PostgreSQL instance, or deployment credentials.
+The application is structured to support separate frontend, backend, and database deployments.
 
-- **Frontend:** deploy `frontend` as a Vite site. Set `VITE_API_URL` to the deployed API base ending in `/api` and set the matching frontend origin in the backend's `CLIENT_URL`.
-- **Backend:** deploy `backend` to a Node.js host using `npm start`; generate Prisma with `npm run db:generate`, then run `npm run db:migrate` as the release migration step.
-- **Database:** provision PostgreSQL and set its connection string only in the backend host's `DATABASE_URL`.
-- Set a new `JWT_SECRET` on the backend host. Use HTTPS so the production admin cookie can be marked Secure. Run the seed and one-time admin creation commands against the production database through the host's secure environment, then remove the one-time password variable.
+### Frontend — Vercel
 
-The existing public Vercel URL is listed above; the new API-backed behavior will use production data after the backend and database have been provisioned and `VITE_API_URL` is configured for a frontend deployment.
+1. Import the GitHub repository into Vercel.
+2. Configure the frontend project using the `frontend` directory.
+3. Set `VITE_API_URL` to the production API URL ending in `/api`.
+4. Deploy the application.
 
-## Repository layout
+### Backend — Node.js Hosting
 
-```text
-frontend/                  React and Vite application
-backend/prisma/            PostgreSQL schema, migrations, seed, admin setup
-backend/src/                Express routes, controllers, services, middleware
-backend/tests/              API behavior tests
-.github/workflows/ci.yml    Build and verification workflow
+1. Deploy the `backend` directory to a Node.js-compatible hosting provider.
+2. Configure production environment variables.
+3. Generate the Prisma client.
+4. Apply committed migrations.
+5. Start the application using:
+
+```bash
+npm start
 ```
 
-## Contact form without a backend
-Set `VITE_FORM_ENDPOINT` (for example a Formspree URL) in the Vercel project settings and the contact form will post there instead of the API. Fill in `frontend/src/data/contact.js` (email, phone, resume) before deploying. The `/resume` page is generated from the data files and can be printed to PDF.
+### Database — PostgreSQL
+
+1. Provision a PostgreSQL database.
+2. Configure `DATABASE_URL` in the backend hosting environment.
+3. Run production migrations.
+4. Seed the initial portfolio content.
+5. Create the administrator account securely.
+
+Use HTTPS and configure production cookie security and CORS settings appropriately.
+
+**Deployment note:** The repository contains deployment-ready application configuration, but a production API and PostgreSQL instance must be provisioned separately before the complete API-backed CMS becomes operational.
+
+## Contact Form Configuration
+
+The contact form stores submitted messages in the PostgreSQL database for administrator review.
+
+Email notifications are not currently configured.
+
+For a frontend-only deployment without the backend, an external form service such as Formspree can be configured through `VITE_FORM_ENDPOINT`.
+
+Before deployment, update the contact information in:
+
+```text
+frontend/src/data/contact.js
+```
+
+Add your actual email, phone number, and resume information.
+
+## Future Improvements
+
+Potential improvements for future releases:
+
+- Email notifications for new contact submissions.
+- Rich project media and image gallery management.
+- Advanced analytics for portfolio visits.
+- Improved CMS content filtering and search.
+- Automated deployment workflows.
+- Additional authentication protections and audit logging.
+
+## About Me
+
+I'm **Prince Gound**, an IT Engineering student and aspiring Full-Stack Developer interested in building scalable applications and solving real-world problems through software.
+
+My current areas of focus include:
+
+- Full-Stack Web Development
+- Backend Engineering and REST API Design
+- Database Design and Management
+- System Architecture
+- Problem Solving and Data Structures
+- Cloud Deployment and CI/CD
+
+I enjoy learning by building practical projects, experimenting with modern technologies, and continuously improving my engineering skills.
+
+## Connect
+
+\<p align="center">   \<a href="[https://github.com/GoundPrincek](https://github.com/GoundPrincek)">GitHub\</a> •   \<a href="[https://www.linkedin.com/in/goundprincek/](https://www.linkedin.com/in/goundprincek/)">LinkedIn\</a> •   \<a href="[https://portfolio-dun-rho-2buhpe6319.vercel.app/](https://portfolio-dun-rho-2buhpe6319.vercel.app/)">Portfolio\</a> \</p>
+
+---
+
+\<p align="center">
+&#x20; \<strong>Prince Gound\</strong>
+&#x20; \<br />
+&#x20; Building. Learning. Improving.
+\</p>
