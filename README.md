@@ -11,10 +11,10 @@
     <img src="https://img.shields.io/badge/Live%20Portfolio-Visit-101210?style=for-the-badge&logo=vercel&logoColor=white" />
   </a>
   <a href="https://github.com/GoundPrincek">
-    <img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white" />
+    <img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=red" />
   </a>
   <a href="https://www.linkedin.com/in/goundprincek/">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=orange" />
   </a>
 </p>
 ## What I'm Working On
