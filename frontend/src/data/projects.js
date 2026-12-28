@@ -6,7 +6,7 @@ export const projects = [
     name: 'TrackIt',
     title: 'Smart Personal Finance & Productivity Tracker',
     kind: 'Smart personal finance + productivity tracker',
-    status: 'In progress',
+    status: 'verson 1',
     summary: 'A full-stack MERN workspace connecting salary planning, expenses, budgeting, goals, tasks, reminders, and analytics.',
     overview: 'TrackIt brings personal finance management and daily productivity into one application, so related routines can live in a shared workspace.',
     problem: 'Managing income, expenses, savings goals, and daily tasks across separate tools can fragment a person’s routine.',
